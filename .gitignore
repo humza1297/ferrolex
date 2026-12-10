@@ -1,0 +1,49 @@
+# --- Rust ---
+/target/
+**/*.rs.bk
+# Cargo.lock is intentionally NOT ignored (workspace ships a cdylib; keep builds reproducible).
+
+# --- Offline vendoring (local build choice, see docs/offline.md) ---
+/vendor/
+/vendor-config.toml
+/.cargo/config.toml
+/wheelhouse/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# --- maturin / compiled extension ---
+*.so
+*.pyd
+*.dylib
+*.dll
+python/ferrolex/_native*
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+.env/
+
+# --- Generated data ---
+/fixtures/*
+!/fixtures/README.md
+/ir/lexers/
+/corpus/fuzz/
+/harness/results/
+
+# --- Editors / OS ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

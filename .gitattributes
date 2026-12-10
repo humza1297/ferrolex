@@ -1,0 +1,11 @@
+# Source and docs: normalise to LF in the repository and working tree.
+* text=auto eol=lf
+
+# Corpus inputs must stay byte-for-byte identical (line endings are part of
+# what is being tested), so git must never convert them.
+corpus/** -text
+# ...except the READMEs/provenance notes, which are ordinary docs (later lines win).
+# Markdown *test inputs* must not match these names.
+corpus/README.md text eol=lf
+corpus/*/README.md text eol=lf
+corpus/*/SOURCES.md text eol=lf

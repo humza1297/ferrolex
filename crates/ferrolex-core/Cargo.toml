@@ -1,0 +1,12 @@
+[package]
+name = "ferrolex-core"
+description = "Lexer IR, token types and the state-machine runtime that executes Pygments RegexLexer rule tables."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+ferrolex-regex = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

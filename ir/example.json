@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "source": {
+    "pygments_version": "0.0.0-example",
+    "python_version": "0.0.0-example",
+    "class_path": "example.SimpleIniLexer"
+  },
+  "name": "Simple INI (illustrative example, not a real Pygments lexer)",
+  "aliases": ["simple-ini"],
+  "filenames": ["*.ini"],
+  "mimetypes": ["text/x-simple-ini"],
+  "flags": 8,
+  "status": "native",
+  "fallback_reasons": [],
+  "states": {
+    "root": [
+      {
+        "kind": "match",
+        "pattern": "\\s+",
+        "action": { "kind": "token", "token": "Token.Text.Whitespace" }
+      },
+      {
+        "kind": "match",
+        "pattern": "[;#].*",
+        "action": { "kind": "token", "token": "Token.Comment.Single" }
+      },
+      {
+        "kind": "match",
+        "pattern": "(\\[)(.*?)(\\])",
+        "action": {
+          "kind": "bygroups",
+          "groups": [
+            { "kind": "token", "token": "Token.Punctuation" },
+            { "kind": "token", "token": "Token.Keyword" },
+            { "kind": "token", "token": "Token.Punctuation" }
+          ]
+        }
+      },
+      {
+        "kind": "match",
+        "pattern": "(.*?)([ \\t]*)(=)([ \\t]*)",
+        "action": {
+          "kind": "bygroups",
+          "groups": [
+            { "kind": "token", "token": "Token.Name.Attribute" },
+            { "kind": "token", "token": "Token.Text.Whitespace" },
+            { "kind": "token", "token": "Token.Operator" },
+            null
+          ]
+        },
+        "transition": { "kind": "push", "states": ["value"] }
+      }
+    ],
+    "value": [
+      {
+        "kind": "match",
+        "pattern": "(\\$\\{)(.*?)(\\})",
+        "action": {
+          "kind": "bygroups",
+          "groups": [
+            { "kind": "token", "token": "Token.Literal.String.Interpol" },
+            { "kind": "using", "target": "this", "state": ["root"] },
+            { "kind": "token", "token": "Token.Literal.String.Interpol" }
+          ]
+        }
+      },
+      {
+        "kind": "match",
+        "pattern": "[^$\\n]+",
+        "action": { "kind": "token", "token": "Token.Literal.String" }
+      },
+      {
+        "kind": "match",
+        "pattern": "\\n",
+        "action": { "kind": "token", "token": "Token.Text.Whitespace" },
+        "transition": { "kind": "pop", "depth": 1 }
+      },
+      {
+        "kind": "default",
+        "transition": { "kind": "push", "states": ["#pop"] }
+      }
+    ]
+  }
+}

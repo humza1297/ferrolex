@@ -1,0 +1,10 @@
+[package]
+name = "ferrolex-html"
+description = "HTML formatter producing output byte-identical to pygments.formatters.HtmlFormatter."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+ferrolex-core = { workspace = true }

@@ -1,0 +1,11 @@
+[package]
+name = "ferrolex-regex"
+description = "Python re-compatible regular expression engine: parser, compiler and backtracking VM."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Intentionally no dependencies. This engine is built from scratch; third-party
+# regex crates (regex, fancy-regex, onig, pcre2, ...) are not allowed.
+[dependencies]

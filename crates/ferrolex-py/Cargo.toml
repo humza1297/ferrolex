@@ -1,0 +1,20 @@
+[package]
+name = "ferrolex-py"
+description = "Python bindings for ferrolex (built with maturin as ferrolex._native)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+# Must match the last component of `module-name` in pyproject.toml.
+name = "_native"
+crate-type = ["cdylib", "rlib"]
+
+# This is the ONLY crate allowed to depend on pyo3.
+# `pyo3/extension-module` is enabled by maturin (see pyproject.toml), not here,
+# so that `cargo test` can link the unit tests against libpython.
+[dependencies]
+pyo3 = { workspace = true }
+ferrolex-core = { workspace = true }
+ferrolex-html = { workspace = true }
