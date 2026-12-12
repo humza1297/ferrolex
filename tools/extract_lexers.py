@@ -14,7 +14,7 @@ For each selected lexer class this will:
    context, has filters, uses an unsupported regex feature, ...).
 
 Being a ``native`` *candidate* is not enough to run natively: a lexer only
-becomes native after it passes the fixture and fuzz checks (sprints 9-14).
+becomes native after it passes the fixture and fuzz checks (sprints 9-15).
 
 Implemented in sprints 3-4. Currently a stub: ``--help`` works, running raises
 NotImplementedError.

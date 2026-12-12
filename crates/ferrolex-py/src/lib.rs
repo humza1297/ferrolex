@@ -32,7 +32,7 @@ pub fn native_lexer_names() -> Vec<String> {
 
 /// Tokenize with a native lexer, like `list(lexer.get_tokens(text))`.
 pub fn tokenize_native(lexer: &str, text: &str) -> Result<Vec<Token>, String> {
-    todo!("sprint 16")
+    todo!("sprint 17")
 }
 
 /// Tokenize with a native lexer and format with default `HtmlFormatter` options.
@@ -52,7 +52,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "sprint 16: bindings run native lexers"]
+    #[ignore = "sprint 17: bindings run native lexers"]
     fn tokenize_native_returns_tokens() {
         let tokens = tokenize_native("json", "{}\n").unwrap();
         assert!(!tokens.is_empty());

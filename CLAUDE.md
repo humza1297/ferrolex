@@ -4,7 +4,7 @@ ferrolex is a Rust engine that runs Pygments' lexer definitions and must produce
 
 ## How work is organised
 
-- Work happens in **sprints** (`docs/sprints.md`): 3+ hours, one milestone, with success checks the human runs and verifies. Ask which sprint we are in if it is not clear.
+- Work happens in **sprints** (`docs/sprints.md`): at least 3 hours each (lengths vary; each sprint lists an estimate), one milestone, with success checks the human runs and verifies. Ask which sprint we are in if it is not clear.
 - A sprint is done only when every box in its "Success check" list and the "Every sprint" list is true. Do not report a sprint as done otherwise; say which boxes are still open.
 - `#[ignore = "sprint N: ..."]` marks tests sprint N must make pass. Remove the `#[ignore]` when implementing them; never delete or weaken those tests.
 - `scripts/check.sh N` runs the automated part of the checklist for sprint N. Run it before saying a sprint is finished, and show its output.
@@ -40,7 +40,7 @@ scripts/check.sh <sprint>         # before declaring a sprint done
 cargo test --workspace            # PyO3 layer excluded (feature "python" is off by default)
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 pytest
-maturin develop                   # sprint 16 onwards; builds with features python + pyo3/extension-module
+maturin develop                   # sprint 17 onwards; builds with features python + pyo3/extension-module
 ```
 
 ## Code layout

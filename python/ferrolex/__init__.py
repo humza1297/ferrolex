@@ -56,7 +56,7 @@ def get_lexer_by_name(name: str, **options: Any) -> Any:
     Pygments' own lexer otherwise.
     """
     if is_native(name):
-        raise NotImplementedError("native lexer objects arrive in sprint 16")
+        raise NotImplementedError("native lexer objects arrive in sprint 17")
     return _fallback.get_lexer_by_name(name, **options)
 
 

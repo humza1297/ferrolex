@@ -1,4 +1,4 @@
-# Documentation-tool integration (sprint 19): Sphinx and Python-Markdown.
+# Documentation-tool integration (sprint 20): Sphinx and Python-Markdown.
 # Wheels are in wheelhouse/ (Linux x86_64, CPython 3.12):
 #
 #   pip install --no-index --find-links wheelhouse -r requirements/integration.txt

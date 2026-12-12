@@ -4,7 +4,7 @@ Nothing here is compiled into ferrolex. These are the upstream sources that defi
 
 | Path | What | Version | License | Used for |
 |---|---|---|---|---|
-| `pygments-2.21.0.tar.gz` | Pygments source distribution from PyPI (sha256 `610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c`) | 2.21.0, the reference version pinned in `requirements/dev.txt` | BSD-2-Clause (some example files carry their own licenses) | Reading lexer source and callbacks (sprints 3–4, 11–12); `tests/examplefiles/` feeds `corpus/pygments-examples/` (sprint 2) |
+| `pygments-2.21.0.tar.gz` | Pygments source distribution from PyPI (sha256 `610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c`) | 2.21.0, the reference version pinned in `requirements/dev.txt` | BSD-2-Clause (some example files carry their own licenses) | Reading lexer source and callbacks (sprints 3–4, 12–13); `tests/examplefiles/` feeds `corpus/pygments-examples/` (sprint 2) |
 | `cpython-3.12.16/` | CPython's regex engine (`Modules/_sre/`), its Python front end (`Lib/re/`) and `LICENSE` | v3.12.16 | PSF License Agreement (see `cpython-3.12.16/LICENSE`) | The definition of `re` semantics for the regex engine (sprints 5–8) |
 
 ## Notes

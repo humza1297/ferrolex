@@ -147,29 +147,29 @@ impl HtmlFormatter {
 
     /// Fail if any option is outside the proven-identical subset.
     pub fn check_supported(&self) -> Result<(), Unsupported> {
-        todo!("sprint 15")
+        todo!("sprint 16")
     }
 
     /// `highlight(code, lexer, HtmlFormatter(**options))` for already-lexed tokens.
     pub fn format(&self, tokens: &[Token]) -> String {
-        todo!("sprint 15")
+        todo!("sprint 16")
     }
 
     /// `formatter.get_style_defs(arg)`.
     pub fn style_defs(&self, arg: &str) -> String {
-        todo!("sprint 15")
+        todo!("sprint 16")
     }
 }
 
 /// Pygments' `html.escape`-like table: `&`, `<`, `>`, `"` and `'` (as `&#39;`).
 pub fn escape_html(text: &str) -> String {
-    todo!("sprint 15")
+    todo!("sprint 16")
 }
 
 /// CSS class for a token type, e.g. `Token.Name.Builtin` -> `nb`,
 /// `Token.Name.Builtin.Custom` -> `nb-Custom`.
 pub fn css_class(ttype: &TokenType) -> String {
-    todo!("sprint 15")
+    todo!("sprint 16")
 }
 
 #[cfg(test)]
@@ -187,14 +187,14 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "sprint 15: HTML escaping"]
+    #[ignore = "sprint 16: HTML escaping"]
     fn escapes_like_pygments() {
         let escaped = escape_html("<a href='x'>&</a>");
         assert_eq!(escaped, "&lt;a href=&#39;x&#39;&gt;&amp;&lt;/a&gt;");
     }
 
     #[test]
-    #[ignore = "sprint 15: CSS class names"]
+    #[ignore = "sprint 16: CSS class names"]
     fn css_class_for_nonstandard_subtype() {
         let ttype = TokenType::new("Token.Name.Builtin.Custom").unwrap();
         assert_eq!(css_class(&ttype), "nb-Custom");

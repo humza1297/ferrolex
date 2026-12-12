@@ -2,7 +2,7 @@
 # One-time setup on the offline development machine. Safe to re-run.
 #
 #   scripts/setup_offline.sh                 # dev tools only
-#   scripts/setup_offline.sh --integration   # also Sphinx + Markdown (sprint 19)
+#   scripts/setup_offline.sh --integration   # also Sphinx + Markdown (sprint 20)
 #
 # Every step prints PASS, WARN or FAIL. The script exits non-zero if anything
 # FAILs. Nothing here uses the network: Rust crates come from vendor/, Python
@@ -117,7 +117,7 @@ if cargo test -p ferrolex-py --features python --offline --no-run -q >/tmp/ferro
     pass "PyO3 layer links against libpython (optional)"
 else
     warn "PyO3 tests cannot link against libpython here (log: /tmp/ferrolex-pylink.log)"
-    info "Only affects 'cargo test --features python'. maturin builds (sprint 16) do not need libpython."
+    info "Only affects 'cargo test --features python'. maturin builds (sprint 17) do not need libpython."
 fi
 
 echo

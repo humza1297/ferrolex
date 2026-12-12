@@ -1,9 +1,14 @@
 # Sprint plan
 
-The project is planned as **20 sprints**. A sprint is one working block of **at least 3 hours** with Claude Code, and it delivers **exactly one milestone**.
+The project is planned as **20 sprints**. A sprint is one working block with Claude Code that delivers **exactly one milestone** you can verify. Sprints are **at least 3 hours** long; beyond that their length varies with the work, so each sprint lists its own **estimated time**. Estimates include reviewing the model's work and the back-and-forth, not just the model's output.
+
+Total estimate: **about 100–150 hours** across the 20 sprints. The ranges are planning guides, not deadlines. Long unattended runs (fuzzing, benchmarks) are noted separately.
+
+No sprint is planned below 3 hours. If a sprint's checks all pass early, spend the remaining time widening that sprint's coverage (more corpus files, more test cases, the next hard edge case) rather than starting the next milestone, so each milestone stays one sprint.
 
 Each sprint below lists:
 
+- **Estimated time**: planning range, always 3 hours or more.
 - **Goal**: the milestone in one sentence.
 - **You will have**: the files or features that should exist at the end.
 - **Success check**: things *you* run or look at. Every box must be ticked. If any box cannot be ticked, the sprint is not finished, whatever the model says.
@@ -25,34 +30,39 @@ These apply to all 20 sprints in addition to the sprint's own checks. The first 
 
 ## Overview
 
-| Sprint | Phase | Milestone |
-|---|---|---|
-| 1 | Reference harness | Pygments fixtures recorded, and the diff tool catches a planted error |
-| 2 | Reference harness | Corpus complete, fuzzer reproducible, 50,000 regex cases recorded from Python, baseline timings |
-| 3 | Lexer extraction | Every Pygments lexer exported to JSON IR that Rust loads and validates |
-| 4 | Lexer extraction | Native-candidate / fallback report with a reason for every lexer |
-| 5 | Regex engine I | Parser agrees with Python on which patterns are valid |
-| 6 | Regex engine I | Basic matching agrees with Python on 20,000 cases |
-| 7 | Regex engine II | Lookaround, backreferences, conditionals, atomic groups; runaway patterns stop safely |
-| 8 | Regex engine II | Python Unicode classes and case folding; 50,000 cases agree with Python |
-| 9 | Lexer runtime | First real lexer (INI) matches Pygments on every corpus file |
-| 10 | Lexer runtime | 12 plain-regex languages match Pygments on every corpus file |
-| 11 | Lexer runtime | C, C++, C# and PHP match Pygments |
-| 12 | Lexer runtime | JSON, YAML, Ruby and Markdown match Pygments: all 20 languages done on the corpus |
-| 13 | Fuzz campaign | 100,000 fuzzed inputs run per language, every mismatch logged |
-| 14 | Fuzz campaign | Zero mismatches on a fresh 100,000-input run; coverage report |
-| 15 | HTML formatter | HTML byte-identical to Pygments with default options |
-| 16 | Python bindings | `ferrolex.highlight` works as a drop-in, HTML options included |
-| 17 | Performance | Measured speedup, with equivalence re-verified |
-| 18 | Performance | ≥10× faster on files of 1 MB or more (or an honest measured number) |
-| 19 | Integration | Sphinx and Markdown sites build identically with ferrolex |
-| 20 | Release build | Offline wheel builds, installs and passes all tests on a clean environment |
+| Sprint | Phase | Milestone | Est. hours |
+|---|---|---|---|
+| 1 | Reference harness | Pygments fixtures recorded, and the diff tool catches a planted error | 4–5 |
+| 2 | Reference harness | Corpus complete, fuzzer reproducible, 50,000 regex cases recorded from Python, baseline timings | 4–6 |
+| 3 | Lexer extraction | Every Pygments lexer exported to JSON IR that Rust loads and validates | 5–7 |
+| 4 | Lexer extraction | Native-candidate / fallback report with a reason for every lexer | 3–4 |
+| 5 | Regex engine I | Parser agrees with Python on which patterns are valid | 5–7 |
+| 6 | Regex engine I | Basic matching agrees with Python on 20,000 cases | 6–8 |
+| 7 | Regex engine II | Lookaround, backreferences, conditionals, atomic groups; runaway patterns stop safely | 5–7 |
+| 8 | Regex engine II | Python Unicode classes and case folding; 50,000 cases agree with Python | 4–6 |
+| 9 | Lexer runtime | First real lexer (INI) matches Pygments on every corpus file | 6–8 |
+| 10 | Lexer runtime | Python, JavaScript, TypeScript, CSS, HTML, XML match Pygments (embedded languages via `using()`) | 6–8 |
+| 11 | Lexer runtime | Java, Go, Rust, Kotlin, Bash, SQL match Pygments | 4–6 |
+| 12 | Lexer runtime | C, C++, C# and PHP match Pygments | 6–8 |
+| 13 | Lexer runtime | JSON, YAML, Ruby and Markdown match Pygments: all 20 languages done on the corpus | 8–12 |
+| 14 | Fuzz campaign | 100,000 fuzzed inputs run per language, every mismatch logged | 5–8, plus unattended run time |
+| 15 | Fuzz campaign | Zero mismatches on a fresh 100,000-input run; coverage report | 4–8, plus unattended run time |
+| 16 | HTML formatter | HTML byte-identical to Pygments with default options | 5–7 |
+| 17 | Python bindings | `ferrolex.highlight` works as a drop-in, HTML options included | 6–8 |
+| 18 | Performance | Measured speedup, with equivalence re-verified | 5–7 |
+| 19 | Performance | ≥10× faster on files of 1 MB or more (or an honest measured number) | 5–10 |
+| 20 | Integration and release | Sphinx and Markdown sites build identically; offline wheel works on a clean environment | 6–8 |
+| | | **Total** | **~100–150** |
+
+The two hardest sprints are 13 (YAML and Ruby are driven by Python callbacks) and 19 (the speed target may need more than one attempt). Their ranges are the widest for that reason.
 
 ---
 
 ## Phase 1: Reference harness (sprints 1–2)
 
 ### Sprint 1: Fixtures and diff tool
+
+**Estimated time:** 4–5 hours.
 
 **Goal:** Pygments' own output is recorded as fixtures, and a tool can detect any difference from it.
 
@@ -73,6 +83,8 @@ These apply to all 20 sprints in addition to the sprint's own checks. The first 
 **Not done if:** the diff tool only says "different" without showing where, or fixtures are missing for any of the 20 languages.
 
 ### Sprint 2: Corpus, fuzzer, regex cases, baseline timings
+
+**Estimated time:** 4–6 hours.
 
 **Goal:** all the reference material the later sprints test against exists.
 
@@ -98,6 +110,8 @@ These apply to all 20 sprints in addition to the sprint's own checks. The first 
 
 ### Sprint 3: Every lexer exported to JSON IR
 
+**Estimated time:** 5–7 hours.
+
 **Goal:** every lexer Pygments ships is exported to the JSON format, and Rust can load all of it.
 
 **You will have:**
@@ -115,6 +129,8 @@ These apply to all 20 sprints in addition to the sprint's own checks. The first 
 
 ### Sprint 4: Native-candidate / fallback report
 
+**Estimated time:** 3–4 hours.
+
 **Goal:** you know exactly which lexers can be run natively and why the others cannot.
 
 **You will have:**
@@ -124,16 +140,18 @@ These apply to all 20 sprints in addition to the sprint's own checks. The first 
 **Success check:**
 - [ ] Every fallback lexer in `docs/coverage.md` has a non-empty, specific reason (for example "overrides get_tokens_unprocessed", not "unsupported").
 - [ ] **Spot check:** pick 3 fallback lexers at random, open their Pygments source, and confirm each reason is true.
-- [ ] The 20-language section exists and each language is assigned to sprint 10, 11 or 12.
+- [ ] The 20-language section exists and each language is assigned to sprint 10, 11, 12 or 13.
 - [ ] The report shows the total number of lexers and the percentage that are native candidates.
 
-**Not done if:** the 20-language section disagrees with what sprints 10–12 plan to do and nobody updated this document.
+**Not done if:** the 20-language section disagrees with what sprints 10–13 plan to do and nobody updated this document.
 
 ---
 
 ## Phase 3: Regex engine I (sprints 5–6)
 
 ### Sprint 5: Parser agrees with Python
+
+**Estimated time:** 5–7 hours.
 
 **Goal:** ferrolex's regex parser accepts and rejects exactly the patterns Python does.
 
@@ -149,6 +167,8 @@ These apply to all 20 sprints in addition to the sprint's own checks. The first 
 **Not done if:** "unsupported" is used as a shortcut for features Python supports and the plan needs (lookaround, backreferences, etc. may be unsupported only until sprint 7).
 
 ### Sprint 6: Basic matching agrees with Python
+
+**Estimated time:** 6–8 hours.
 
 **Goal:** literals, classes, groups, quantifiers, alternation and anchors match exactly like Python.
 
@@ -170,6 +190,8 @@ These apply to all 20 sprints in addition to the sprint's own checks. The first 
 
 ### Sprint 7: Lookaround, backreferences, conditionals, atomic groups
 
+**Estimated time:** 5–7 hours.
+
 **Goal:** the advanced features match Python, and runaway patterns stop safely.
 
 **You will have:**
@@ -184,6 +206,8 @@ These apply to all 20 sprints in addition to the sprint's own checks. The first 
 **Not done if:** the runaway pattern hangs or crashes.
 
 ### Sprint 8: Python Unicode classes and case folding; 50,000 cases
+
+**Estimated time:** 4–6 hours.
 
 **Goal:** `\w`, `\d`, `\s` and case-insensitive matching behave exactly like Python for every character.
 
@@ -201,9 +225,11 @@ These apply to all 20 sprints in addition to the sprint's own checks. The first 
 
 ---
 
-## Phase 5: Lexer runtime (sprints 9–12)
+## Phase 5: Lexer runtime (sprints 9–13)
 
 ### Sprint 9: First real lexer matches Pygments
+
+**Estimated time:** 6–8 hours.
 
 **Goal:** a real Pygments lexer runs in Rust and matches Pygments token for token.
 
@@ -219,22 +245,40 @@ These apply to all 20 sprints in addition to the sprint's own checks. The first 
 
 **Not done if:** the runtime only works on well-formed input.
 
-### Sprint 10: 12 plain-regex languages
+### Sprint 10: Python, JavaScript, TypeScript, CSS, HTML, XML
 
-**Goal:** the languages whose Pygments lexers are plain regex tables all match Pygments.
+**Estimated time:** 6–8 hours.
 
-Languages (confirm against `docs/coverage.md` from sprint 4): Python, JavaScript, TypeScript, Java, Go, Rust, Kotlin, CSS, HTML, XML, Bash, SQL.
+**Goal:** six plain-regex languages match Pygments, including languages embedded in each other.
+
+Languages (confirm against `docs/coverage.md` from sprint 4): Python, JavaScript, TypeScript, CSS, HTML, XML. These come first because they need the remaining runtime features.
 
 **You will have:**
 - `using()` (including lexing embedded languages, such as CSS and JavaScript inside HTML), nested `bygroups`, and combined states.
 
 **Success check:**
-- [ ] `python harness/diff_tokens.py --engine ferrolex` reports 0 differences for every corpus file of all 12 languages.
+- [ ] `python harness/diff_tokens.py --engine ferrolex` reports 0 differences for every corpus file of all 6 languages.
 - [ ] The HTML corpus includes at least one file with an inline `<script>` and one with an inline `<style>`, and both match.
+- [ ] Python files with f-strings (nested quotes and `{}` expressions) are in the corpus and match.
 
 **Not done if:** a language was quietly moved to fallback to reach 0. Moving a language is allowed only if `docs/coverage.md` explains why and you agree.
 
-### Sprint 11: C, C++, C# and PHP
+### Sprint 11: Java, Go, Rust, Kotlin, Bash, SQL
+
+**Estimated time:** 4–6 hours.
+
+**Goal:** the remaining six plain-regex languages match Pygments.
+
+**Success check:**
+- [ ] `python harness/diff_tokens.py --engine ferrolex` reports 0 differences for every corpus file of all 6 languages.
+- [ ] Bash heredocs and Rust raw strings (`r#"..."#`) are covered by corpus files, and they match.
+- [ ] The whole-corpus diff for all 12 languages from sprints 10 and 11 still reports 0 differences.
+
+**Not done if:** a language was quietly moved to fallback to reach 0 (same rule as sprint 10).
+
+### Sprint 12: C, C++, C# and PHP
+
+**Estimated time:** 6–8 hours.
 
 **Goal:** lexers that adjust tokens in custom Python code match Pygments.
 
@@ -245,9 +289,11 @@ These lexers override `get_tokens_unprocessed` or build their tables at runtime,
 - [ ] Each hand-written Rust equivalent names, in a comment, the exact Pygments function and version it reproduces.
 - [ ] PHP files with and without the opening `<?php` tag both match.
 
-**Not done if:** the Rust code reproduces the output on the corpus but does not follow the Pygments logic, so it would break on other inputs. Sprint 13's fuzzing will expose that.
+**Not done if:** the Rust code reproduces the output on the corpus but does not follow the Pygments logic, so it would break on other inputs. Sprint 14's fuzzing will expose that.
 
-### Sprint 12: JSON, YAML, Ruby and Markdown
+### Sprint 13: JSON, YAML, Ruby and Markdown
+
+**Estimated time:** 8–12 hours.
 
 **Goal:** the hardest four (custom lexer or callback-driven) match Pygments, so all 20 languages pass the corpus.
 
@@ -260,9 +306,11 @@ These lexers override `get_tokens_unprocessed` or build their tables at runtime,
 
 ---
 
-## Phase 6: Fuzz campaign (sprints 13–14)
+## Phase 6: Fuzz campaign (sprints 14–15)
 
-### Sprint 13: 100,000 fuzzed inputs per language
+### Sprint 14: 100,000 fuzzed inputs per language
+
+**Estimated time:** 5–8 hours of work, plus unattended fuzzing time.
 
 **Goal:** every one of the 20 lexers has been run against 100,000 fuzzed inputs and compared with Pygments.
 
@@ -274,7 +322,9 @@ This is 2 million comparisons. Run it under `tmux` using all 4 cores, and expect
 
 **Not done if:** the campaign was stopped early for any language.
 
-### Sprint 14: Zero mismatches; coverage report
+### Sprint 15: Zero mismatches; coverage report
+
+**Estimated time:** 4–8 hours of work, plus unattended fuzzing time.
 
 **Goal:** no known mismatches remain for any lexer marked native.
 
@@ -284,13 +334,15 @@ This is 2 million comparisons. Run it under `tmux` using all 4 cores, and expect
 - [ ] `docs/coverage.md` shows how many of the 20 languages are native and the percentage of all Pygments lexers that are native.
 - [ ] The whole-corpus diff still reports 0 differences.
 
-**Not done if:** the zero-mismatch run reuses a seed from sprint 13.
+**Not done if:** the zero-mismatch run reuses a seed from sprint 14.
 
 ---
 
-## Phase 7: HTML formatter and Python bindings (sprints 15–16)
+## Phase 7: HTML formatter and Python bindings (sprints 16–17)
 
-### Sprint 15: HTML byte-identical with default options
+### Sprint 16: HTML byte-identical with default options
+
+**Estimated time:** 5–7 hours.
 
 **Goal:** ferrolex's HTML output is identical, byte for byte, to Pygments' `HtmlFormatter()`.
 
@@ -301,7 +353,9 @@ This is 2 million comparisons. Run it under `tmux` using all 4 cores, and expect
 
 **Not done if:** the output only looks the same in a browser but differs in bytes (spacing, entity escaping, class names).
 
-### Sprint 16: Drop-in Python API
+### Sprint 17: Drop-in Python API
+
+**Estimated time:** 6–8 hours.
 
 **Goal:** from Python, ferrolex is a drop-in replacement for `pygments.highlight`.
 
@@ -316,9 +370,11 @@ This is 2 million comparisons. Run it under `tmux` using all 4 cores, and expect
 
 ---
 
-## Phase 8: Performance (sprints 17–18)
+## Phase 8: Performance (sprints 18–19)
 
-### Sprint 17: First speedups, equivalence re-verified
+### Sprint 18: First speedups, equivalence re-verified
+
+**Estimated time:** 5–7 hours.
 
 **Goal:** ferrolex is measurably faster, with nothing broken.
 
@@ -329,7 +385,9 @@ This is 2 million comparisons. Run it under `tmux` using all 4 cores, and expect
 
 **Not done if:** speed numbers are reported without the equivalence re-check above.
 
-### Sprint 18: The 10× target
+### Sprint 19: The 10× target
+
+**Estimated time:** 5–10 hours.
 
 **Goal:** measure whether ferrolex is at least 10× faster than Pygments on files of 1 MB or more, single core.
 
@@ -342,11 +400,13 @@ This is 2 million comparisons. Run it under `tmux` using all 4 cores, and expect
 
 ---
 
-## Phase 9: Integration and release build (sprints 19–20)
+## Phase 9: Integration and release build (sprint 20)
 
-### Sprint 19: Sphinx and Markdown integration
+### Sprint 20: Sphinx and Markdown integration, offline wheel, final check
 
-**Goal:** real documentation tools produce identical output with ferrolex.
+**Estimated time:** 6–8 hours.
+
+**Goal:** real documentation tools produce identical output with ferrolex, and a wheel built offline works on a clean environment. Nothing is published.
 
 **You will have:**
 - `examples/sphinx/`: a small Sphinx project with code blocks in all 20 languages.
@@ -357,18 +417,10 @@ This is 2 million comparisons. Run it under `tmux` using all 4 cores, and expect
 **Success check:**
 - [ ] Build each example twice, once with plain Pygments and once with ferrolex enabled. Comparing the two output folders (`diff -r`, or a folder-compare tool) shows no differences.
 - [ ] Build times for both are added to `docs/benchmarks.md`.
-
-**Not done if:** enabling ferrolex needs more steps than the README guide describes.
-
-### Sprint 20: Offline wheel and final check
-
-**Goal:** a wheel is built offline and works on a clean environment. Nothing is published.
-
-**Success check:**
 - [ ] On the offline machine, `maturin build --release` produces a wheel in `target/wheels/`. (If maturin's manylinux check objects to the machine's system libraries, `--compatibility linux` is acceptable for a local wheel; record which was used.)
 - [ ] In a brand-new virtual environment (also offline), installing that wheel and running `pytest` passes.
 - [ ] Every box in [success-criteria.md](success-criteria.md) is either ticked with a link to the evidence, or marked "not met" with the measured value.
 - [ ] The README status section matches `docs/coverage.md` and `docs/benchmarks.md`.
 - [ ] Nothing was uploaded to PyPI or crates.io.
 
-**Not done if:** the build needed the network at any point.
+**Not done if:** enabling ferrolex needs more steps than the README guide describes, or the build needed the network at any point.

@@ -3,7 +3,7 @@
 //! A token type is stored as its dotted path, exactly as Python prints it:
 //! `str(pygments.token.Name.Builtin) == "Token.Name.Builtin"`. Equivalence
 //! with Pygments is checked on these strings, so they must match byte for byte.
-//! (Sprint 17 may intern them into integer ids for speed; the spelling stays
+//! (Sprint 18 may intern them into integer ids for speed; the spelling stays
 //! the external contract.)
 
 use std::fmt;

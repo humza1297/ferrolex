@@ -26,13 +26,13 @@ fn native_lexers() -> Vec<String> {
 /// Tokenize `text` with a native lexer, returning `[(ttype, value), ...]`.
 #[pyfunction]
 fn tokenize(lexer: &str, text: &str) -> PyResult<Vec<(String, String)>> {
-    Err(not_implemented("tokenize", 16))
+    Err(not_implemented("tokenize", 17))
 }
 
 /// Tokenize and format as HTML with default `HtmlFormatter` options.
 #[pyfunction]
 fn highlight_html(lexer: &str, text: &str) -> PyResult<String> {
-    Err(not_implemented("highlight_html", 16))
+    Err(not_implemented("highlight_html", 17))
 }
 
 /// The `ferrolex._native` extension module.

@@ -37,7 +37,7 @@ Reference versions, which all fixtures and equivalence claims depend on:
 ```sh
 git clone <repo> ferrolex      # or unpack the zip
 cd ferrolex
-scripts/setup_offline.sh       # add --integration for Sphinx/Markdown (sprint 19)
+scripts/setup_offline.sh       # add --integration for Sphinx/Markdown (sprint 20)
 source .venv/bin/activate
 scripts/check.sh
 ```
@@ -77,7 +77,7 @@ cargo build --workspace         # offline automatically (.cargo/config.toml)
 cargo test --workspace
 pytest
 scripts/check.sh <sprint>       # the "every sprint" checklist
-maturin develop                 # sprint 16 onwards
+maturin develop                 # sprint 17 onwards
 ```
 
 Long jobs (fuzzing, benchmarks) should run under `tmux` and use all 4 cores.
