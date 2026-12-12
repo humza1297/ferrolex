@@ -7,7 +7,7 @@ python tools/make_fixtures.py            # all corpus files, all applicable lexe
 python tools/make_fixtures.py --lexer python --html
 ```
 
-`tools/make_fixtures.py` runs real Pygments over `corpus/` and stores, per input and lexer:
+`tools/make_fixtures.py` runs real Pygments over `corpus/` and stores one JSON file per corpus file in `fixtures/tokens/<source>/<alias>/<file>.json`, in the exact format of [docs/interfaces.md §3](../docs/interfaces.md). Each records:
 
 - Pygments and Python versions (fixtures are only valid against exactly these versions; `harness/diff_tokens.py` refuses to compare against fixtures from a different version);
 - lexer class and options;

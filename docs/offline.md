@@ -76,7 +76,8 @@ export RUSTUP_TOOLCHAIN=<name from the list>
 cargo build --workspace         # offline automatically (.cargo/config.toml)
 cargo test --workspace
 pytest
-scripts/check.sh <sprint>       # the "every sprint" checklist
+scripts/accept.sh <sprint>      # acceptance runner: decides whether a sprint is done
+scripts/check.sh                # quick subset: fmt, clippy, tests
 maturin develop                 # sprint 17 onwards
 ```
 

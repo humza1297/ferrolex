@@ -1,6 +1,6 @@
 # corpus/handwritten/
 
-Tricky inputs written by hand for this project. Each one targets a specific way an engine could diverge from Pygments. Name files `<topic>.<ext>` so the lexer is chosen by extension, and start each with a short comment (in the target language's syntax) saying what it tests.
+Tricky inputs written by hand for this project. Each one targets a specific way an engine could diverge from Pygments. Put each file in the directory of the lexer alias it is for (`corpus/handwritten/<alias>/<topic>.<ext>`), and where the language allows comments, start it with a short comment saying what it tests.
 
 Ideas for what belongs here:
 

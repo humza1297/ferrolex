@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
-# The "Every sprint, before calling it done" checklist from docs/sprints.md,
-# in one command.
+# Quick hygiene checks (format, lint, tests). Whether a sprint is done is
+# decided by scripts/accept.sh N, not by this script.
 #
 #   scripts/check.sh        # automated checks only
 #   scripts/check.sh 6      # also: no test may still be ignored for sprint 6
 #
 # Prints PASS / SKIP / FAIL per check and exits non-zero on any FAIL.
-# The sprint's own success checks in docs/sprints.md are still yours to do.
 
 set -u
 cd "$(dirname "$0")/.." || exit 2
@@ -71,6 +70,5 @@ fi
 
 echo
 echo "Summary: $PASSES passed, $SKIPS skipped, $FAILS failed."
-echo "Still yours to check by hand: the sprint's own boxes in docs/sprints.md,"
-echo "and that the README status section is accurate."
+echo "This is a quick subset. Whether a sprint is done is decided by scripts/accept.sh N."
 [ "$FAILS" -eq 0 ]

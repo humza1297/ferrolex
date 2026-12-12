@@ -79,6 +79,10 @@ Reference versions: **Pygments 2.21.0** and **Python 3.12**. All fixtures and eq
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for rules on dependencies and correctness claims, and [CLAUDE.md](CLAUDE.md) for the rules given to Claude Code.
 
+## How the work is planned and checked
+
+The engine is built in 20 sprints by Claude Code. Each sprint has a spec in [docs/sprints/](docs/sprints/) with requirements and a table of measurable targets, and is accepted only when the protected acceptance runner (`scripts/accept.sh N`) confirms every target against real Pygments and Python. Start with [docs/sprints.md](docs/sprints.md) and [docs/workflow.md](docs/workflow.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE). ferrolex is not affiliated with the Pygments project.

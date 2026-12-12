@@ -53,8 +53,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--out",
         type=Path,
         default=REPO_ROOT / "corpus" / "fuzz",
-        help="where to write failing inputs (default: corpus/fuzz/, git-ignored)",
+        help="generation mode: write inputs to DIR/<alias>/<index>.txt; campaign mode: failing inputs (default: corpus/fuzz/)",
     )
+    parser.add_argument("--campaign", action="store_true", help="compare engine output with Pygments on every input (sprints 14-15)")
+    parser.add_argument("--engine", choices=["ferrolex"], default="ferrolex", help="engine to test in campaign mode")
+    parser.add_argument("--jobs", type=int, default=4, help="parallel worker processes in campaign mode (default: 4)")
+    parser.add_argument("--summary", type=Path, help="campaign summary JSON (harness/fuzz-summaries/fuzz-<seed>.json)")
     return parser
 
 

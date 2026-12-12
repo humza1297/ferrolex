@@ -4,11 +4,14 @@ Every input here is fed to both Pygments and ferrolex. Pygments' output on it (r
 
 ## Layout
 
-| Directory | Contents | Tracked in git |
+Files live at `corpus/<source>/<alias>/<file>`, where `<alias>` is the Pygments lexer alias used to lex the file (for example `python`, `cpp`, `ini`), whatever its extension. See [docs/interfaces.md §2](../docs/interfaces.md).
+
+| `<source>` | Contents | Tracked in git |
 |---|---|---|
 | `handwritten/` | Tricky inputs written by hand for this project | yes |
 | `stdlib/` | Files copied from the Python standard library | yes, once added |
 | `pygments-examples/` | Pygments' example files (`tests/examplefiles/` in the Pygments source tree) | yes, once added |
+| `large/` | One file of 1 MB or more per language, for performance (may concatenate other corpus files) | yes, once added |
 | `fuzz/` | Failing inputs saved by `tools/fuzz.py` | no (git-ignored); promote interesting ones to `handwritten/` |
 
 ## Allowed sources
@@ -23,4 +26,4 @@ Not allowed: files scraped from the web, other projects' repositories, or anythi
 
 ## Provenance
 
-When adding files from sources 2 or 3, record for each one, in a `SOURCES.md` in that directory: original path, upstream version or tag, and license. Keep files byte-for-byte identical to upstream: no reformatting and no line-ending conversion (`.gitattributes` marks `corpus/` as binary-safe for this reason).
+When adding files from sources 2 or 3, record for each one, on **one line** of `corpus/<source>/SOURCES.md`: its path relative to that directory (e.g. `python/textwrap.py`), original path, upstream version or tag, and license name. Keep files byte-for-byte identical to upstream: no reformatting and no line-ending conversion (`.gitattributes` marks `corpus/` as binary-safe for this reason).

@@ -1,0 +1,32 @@
+# Rust packages allowed in Cargo.lock (protected). Generated from the scaffold's lock file.
+# Anything not listed fails acceptance check C3.
+autocfg
+ferrolex-core
+ferrolex-html
+ferrolex-py
+ferrolex-regex
+heck
+indoc
+itoa
+libc
+memchr
+memoffset
+once_cell
+portable-atomic
+proc-macro2
+pyo3
+pyo3-build-config
+pyo3-ffi
+pyo3-macros
+pyo3-macros-backend
+quote
+rustversion
+serde
+serde_core
+serde_derive
+serde_json
+syn
+target-lexicon
+unicode-ident
+unindent
+zmij

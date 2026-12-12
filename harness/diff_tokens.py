@@ -34,10 +34,16 @@ def build_parser() -> argparse.ArgumentParser:
         description="Compare ferrolex output against Pygments fixtures; report the first divergence.",
     )
     parser.add_argument(
+        "--engine",
+        choices=["pygments", "ferrolex"],
+        default="ferrolex",
+        help="what to compare against the fixtures: live Pygments (sprint 1) or ferrolex (sprint 9)",
+    )
+    parser.add_argument(
         "--fixtures",
         type=Path,
         default=REPO_ROOT / "fixtures",
-        help="fixture directory (default: fixtures/)",
+        help="fixtures root; token fixtures are read from DIR/tokens/ (default: fixtures/)",
     )
     parser.add_argument("--lexer", action="append", metavar="ALIAS", help="only check this lexer (repeatable)")
     parser.add_argument("--context", type=int, default=3, help="tokens of context to show (default: 3)")

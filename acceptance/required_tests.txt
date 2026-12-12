@@ -1,0 +1,24 @@
+# Tests written with the scaffold, per sprint (protected). Acceptance check C9 fails if any of
+# these is deleted, renamed or still #[ignore]d once its sprint is reached.
+# sprint<TAB>file<TAB>function
+3	crates/ferrolex-core/src/ir.rs	example_ir_validates
+5	crates/ferrolex-regex/src/flags.rs	locale_is_rejected_for_str_patterns
+5	crates/ferrolex-regex/src/syntax.rs	brace_without_valid_repeat_is_literal
+5	crates/ferrolex-regex/src/syntax.rs	parses_alternation_and_groups
+6	crates/ferrolex-regex/src/compile.rs	compiles_groups
+6	crates/ferrolex-regex/src/lib.rs	caret_does_not_match_at_nonzero_pos_without_multiline
+6	crates/ferrolex-regex/src/lib.rs	literal_match_at_position
+6	crates/ferrolex-regex/src/vm.rs	first_alternative_wins
+7	crates/ferrolex-regex/src/vm.rs	lookbehind_sees_text_before_pos
+8	crates/ferrolex-regex/src/casefold.rs	kelvin_and_long_s
+8	crates/ferrolex-regex/src/unicode.rs	python_unicode_classes
+9	crates/ferrolex-core/src/actions.rs	bygroups_skips_empty_token_groups
+9	crates/ferrolex-core/src/error_recovery.rs	end_of_text_stops
+9	crates/ferrolex-core/src/error_recovery.rs	error_token_is_one_code_point
+9	crates/ferrolex-core/src/runtime.rs	example_ir_compiles
+9	crates/ferrolex-core/src/runtime.rs	preprocess_normalises_newlines_and_appends_one
+9	crates/ferrolex-core/src/state.rs	pop_never_empties_the_stack
+9	crates/ferrolex-core/src/token.rs	subtype_relation
+16	crates/ferrolex-html/src/lib.rs	css_class_for_nonstandard_subtype
+16	crates/ferrolex-html/src/lib.rs	escapes_like_pygments
+17	crates/ferrolex-py/src/lib.rs	tokenize_native_returns_tokens
