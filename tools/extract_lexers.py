@@ -14,9 +14,9 @@ For each selected lexer class this will:
    context, has filters, uses an unsupported regex feature, ...).
 
 Being a ``native`` *candidate* is not enough to run natively: a lexer only
-becomes native after it passes the fixture and fuzz checks (sessions 2 and 6).
+becomes native after it passes the fixture and fuzz checks (sprints 9-14).
 
-Implemented in session 2. Currently a stub: ``--help`` works, running raises
+Implemented in sprints 3-4. Currently a stub: ``--help`` works, running raises
 NotImplementedError.
 """
 
@@ -58,7 +58,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    raise NotImplementedError("extract_lexers.py is implemented in session 2")
+    raise NotImplementedError("extract_lexers.py is implemented in sprints 3-4")
 
 
 if __name__ == "__main__":

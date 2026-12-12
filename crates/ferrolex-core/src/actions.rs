@@ -62,7 +62,7 @@ pub trait LexerResolver {
 
 /// Execute `action` for match `m` over `text`, appending tokens to `out`.
 // `out` must stay a Vec: the implementation pushes to it. Clippy only objects
-// because the body is still `todo!()`; drop this allow in session 5.
+// because the body is still `todo!()`; drop this allow in sprint 9.
 #[allow(clippy::ptr_arg)]
 pub fn apply(
     action: &Action,
@@ -71,7 +71,7 @@ pub fn apply(
     resolver: &dyn LexerResolver,
     out: &mut Vec<(usize, Token)>,
 ) -> Result<(), RuntimeError> {
-    todo!("session 5")
+    todo!("sprint 9")
 }
 
 #[cfg(test)]
@@ -94,7 +94,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "session 5: lexer runtime implements bygroups"]
+    #[ignore = "sprint 9: bygroups"]
     fn bygroups_skips_empty_token_groups() {
         let kw = TokenType::new("Token.Keyword").unwrap();
         let action = Action::ByGroups(vec![Some(Action::Token(kw)), None]);

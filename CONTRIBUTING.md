@@ -1,6 +1,6 @@
 # Contributing
 
-ferrolex is in early scaffolding. Read [docs/design.md](docs/design.md) and [docs/sessions.md](docs/sessions.md) first.
+ferrolex is in early scaffolding. Read [docs/design.md](docs/design.md) and [docs/sprints.md](docs/sprints.md) first.
 
 ## Ground rules
 
@@ -31,7 +31,7 @@ pytest
 
 All four run in CI and must pass.
 
-- Unit tests for unimplemented behaviour are written up front and marked `#[ignore = "session N: ..."]`. Remove the `#[ignore]` when you implement that behaviour.
+- Unit tests for unimplemented behaviour are written up front and marked `#[ignore = "sprint N: ..."]`. Remove the `#[ignore]` when you implement that behaviour.
 - Crates use `#![forbid(unsafe_code)]` except `ferrolex-py` (PyO3 needs unsafe internally). Introducing `unsafe` elsewhere needs a design discussion and a benchmark that justifies it.
 - The scaffolding `#![allow(unused_variables)]` (and `dead_code` in `ferrolex-core`) lines exist only because bodies are `todo!()`. Remove them as each crate is implemented.
 - Bug reports that show a divergence from Pygments should include: Pygments version, Python version, lexer, a minimal input, and the first differing token (`harness/diff_tokens.py` prints this).

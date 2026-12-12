@@ -78,7 +78,7 @@ pub fn exec_with_limits(
     anchor: Anchor,
     limits: Limits,
 ) -> Result<Option<Match>, ExecError> {
-    todo!("session 3")
+    todo!("sprint 6")
 }
 
 #[cfg(test)]
@@ -92,7 +92,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "session 3: regex engine I implements the VM"]
+    #[ignore = "sprint 6: regex VM"]
     fn first_alternative_wins() {
         // Python: re.match("a|ab", "ab").group() == "a"
         let re = Regex::new("a|ab", Flags::empty()).unwrap();
@@ -101,7 +101,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "session 4: regex engine II implements lookbehind"]
+    #[ignore = "sprint 7: lookaround"]
     fn lookbehind_sees_text_before_pos() {
         // Python: re.compile("(?<=a)b").match("ab", 1) matches.
         let re = Regex::new("(?<=a)b", Flags::empty()).unwrap();

@@ -55,7 +55,7 @@ impl StateStack {
 
     /// Start from an explicit stack (`get_tokens_unprocessed(text, stack)`), bottom first.
     pub fn from_states(states: Vec<StateId>) -> StateStack {
-        todo!("session 5")
+        todo!("sprint 9")
     }
 
     /// The state whose rules are tried next.
@@ -70,12 +70,12 @@ impl StateStack {
 
     /// Apply a rule's transition.
     pub fn apply(&mut self, transition: &Transition) {
-        todo!("session 5")
+        todo!("sprint 9")
     }
 
     /// Error recovery on `\n`: reset to just `root`.
     pub fn reset(&mut self, root: StateId) {
-        todo!("session 5")
+        todo!("sprint 9")
     }
 }
 
@@ -86,7 +86,7 @@ pub fn resolve_includes(
     states: &BTreeMap<String, Vec<RuleIr>>,
     parent: Option<&BTreeMap<String, Vec<RuleIr>>>,
 ) -> Result<BTreeMap<String, Vec<RuleIr>>, IrError> {
-    todo!("session 5")
+    todo!("sprint 9")
 }
 
 #[cfg(test)]
@@ -94,7 +94,7 @@ mod tests {
     use super::*;
 
     #[test]
-    #[ignore = "session 5: lexer runtime implements the state stack"]
+    #[ignore = "sprint 9: state stack"]
     fn pop_never_empties_the_stack() {
         let mut stack = StateStack::new(0);
         let push_two = Transition::Ops(vec![StateOp::Push(1), StateOp::Push(2)]);

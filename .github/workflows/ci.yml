@@ -55,6 +55,6 @@ jobs:
         run: python -m pip install pytest pygments
 
       # Tests the pure-Python layer from the checkout (pyproject sets pythonpath);
-      # building the extension with maturin is added in session 7.
+      # building the extension with maturin is added in sprint 16.
       - name: pytest
         run: python -m pytest

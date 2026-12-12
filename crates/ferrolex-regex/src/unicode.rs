@@ -7,24 +7,24 @@
 //!
 //! The tables must be generated from the Unicode database of the reference
 //! CPython (`unicodedata.unidata_version`), not from Rust's own tables.
-//! Session 4 adds the generator and the tables.
+//! Sprint 8 adds the generator and the tables.
 
 /// Unicode version the generated tables correspond to. `None` until generated.
 pub const UNIDATA_VERSION: Option<&str> = None;
 
 /// `\w` without ASCII: `c.isalnum() or c == '_'` in Python.
 pub fn is_word(c: char) -> bool {
-    todo!("session 4")
+    todo!("sprint 8")
 }
 
 /// `\d` without ASCII: `c.isdecimal()` (general category `Nd`).
 pub fn is_digit(c: char) -> bool {
-    todo!("session 4")
+    todo!("sprint 8")
 }
 
 /// `\s` without ASCII: `Py_UNICODE_ISSPACE` (includes `\x1c`-`\x1f`).
 pub fn is_space(c: char) -> bool {
-    todo!("session 4")
+    todo!("sprint 8")
 }
 
 /// `\w` with ASCII: `[a-zA-Z0-9_]`.
@@ -56,7 +56,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "session 4: regex engine II adds Python Unicode tables"]
+    #[ignore = "sprint 8: Python Unicode tables"]
     fn python_unicode_classes() {
         // Python: "²".isdecimal() is False, "٠".isdecimal() is True.
         assert!(!is_digit('\u{b2}'));

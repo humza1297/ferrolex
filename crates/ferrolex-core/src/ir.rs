@@ -189,7 +189,7 @@ impl LexerIr {
     /// Check structural invariants: schema version, `root` present, every
     /// referenced state exists, `Native` lexers contain no `Unsupported` actions.
     pub fn validate(&self) -> Result<(), IrError> {
-        todo!("session 2")
+        todo!("sprint 3")
     }
 }
 
@@ -210,7 +210,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "session 2: lexer extraction implements IR validation"]
+    #[ignore = "sprint 3: IR validation"]
     fn example_ir_validates() {
         LexerIr::from_json(EXAMPLE).unwrap().validate().unwrap();
     }

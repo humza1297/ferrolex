@@ -13,7 +13,7 @@ fixture in ``fixtures/`` (git-ignored). Each fixture records:
   ``token_type`` is ``str(ttype)``, e.g. ``"Token.Name.Builtin"``;
 - optionally the ``HtmlFormatter`` output, for byte-identical HTML checks.
 
-Fixtures are the definition of correct. Implemented in session 1. Currently a
+Fixtures are the definition of correct. Implemented in sprint 1. Currently a
 stub: ``--help`` works, running raises NotImplementedError.
 """
 
@@ -63,7 +63,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    raise NotImplementedError("make_fixtures.py is implemented in session 1")
+    raise NotImplementedError("make_fixtures.py is implemented in sprint 1")
 
 
 if __name__ == "__main__":

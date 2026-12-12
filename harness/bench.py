@@ -10,8 +10,8 @@ The headline target (docs/success-criteria.md) is >=10x faster tokenization
 than Pygments on files >=1 MB, single core. That number is unvalidated until
 this harness produces it.
 
-Baseline (Pygments-only) timings are recorded in session 1; comparisons in
-sessions 8 and 9. Currently a stub: ``--help`` works, running raises
+Baseline (Pygments-only) timings are recorded in sprint 2; comparisons in
+sprints 17-19. Currently a stub: ``--help`` works, running raises
 NotImplementedError.
 """
 
@@ -56,7 +56,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    raise NotImplementedError("bench.py is implemented in sessions 1, 8 and 9")
+    raise NotImplementedError("bench.py is implemented in sprints 2 and 17-19")
 
 
 if __name__ == "__main__":

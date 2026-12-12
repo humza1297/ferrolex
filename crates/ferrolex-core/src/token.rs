@@ -3,7 +3,7 @@
 //! A token type is stored as its dotted path, exactly as Python prints it:
 //! `str(pygments.token.Name.Builtin) == "Token.Name.Builtin"`. Equivalence
 //! with Pygments is checked on these strings, so they must match byte for byte.
-//! (Session 8 may intern them into integer ids for speed; the spelling stays
+//! (Sprint 17 may intern them into integer ids for speed; the spelling stays
 //! the external contract.)
 
 use std::fmt;
@@ -59,12 +59,12 @@ impl TokenType {
 
     /// Parent type (`Token.Name.Builtin` -> `Token.Name`); `None` for `Token`.
     pub fn parent(&self) -> Option<TokenType> {
-        todo!("session 5")
+        todo!("sprint 9")
     }
 
     /// Python's `self in other`: true if `self` equals `other` or descends from it.
     pub fn is_subtype_of(&self, other: &TokenType) -> bool {
-        todo!("session 5")
+        todo!("sprint 9")
     }
 }
 
@@ -105,7 +105,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "session 5: lexer runtime implements token type hierarchy"]
+    #[ignore = "sprint 9: token type hierarchy"]
     fn subtype_relation() {
         let builtin = TokenType::new("Token.Name.Builtin").unwrap();
         let name = TokenType::new("Token.Name").unwrap();

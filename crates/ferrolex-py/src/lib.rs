@@ -25,7 +25,7 @@ pub fn native_lexer_names() -> Vec<String> {
 
 /// Tokenize with a native lexer, like `list(lexer.get_tokens(text))`.
 pub fn tokenize_native(lexer: &str, text: &str) -> Result<Vec<Token>, String> {
-    todo!("session 7")
+    todo!("sprint 16")
 }
 
 /// Tokenize with a native lexer and format with default `HtmlFormatter` options.
@@ -35,8 +35,8 @@ pub fn highlight_html_native(lexer: &str, text: &str) -> Result<String, String> 
     Ok(formatter.format(&tokens))
 }
 
-fn not_implemented(what: &str, session: u32) -> PyErr {
-    let message = format!("{what} is not implemented yet (session {session})");
+fn not_implemented(what: &str, sprint: u32) -> PyErr {
+    let message = format!("{what} is not implemented yet (sprint {sprint})");
     PyNotImplementedError::new_err(message)
 }
 
@@ -55,13 +55,13 @@ fn native_lexers() -> Vec<String> {
 /// Tokenize `text` with a native lexer, returning `[(ttype, value), ...]`.
 #[pyfunction]
 fn tokenize(lexer: &str, text: &str) -> PyResult<Vec<(String, String)>> {
-    Err(not_implemented("tokenize", 7))
+    Err(not_implemented("tokenize", 16))
 }
 
 /// Tokenize and format as HTML with default `HtmlFormatter` options.
 #[pyfunction]
 fn highlight_html(lexer: &str, text: &str) -> PyResult<String> {
-    Err(not_implemented("highlight_html", 7))
+    Err(not_implemented("highlight_html", 16))
 }
 
 /// The `ferrolex._native` extension module.
@@ -84,7 +84,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "session 7: bindings run native lexers"]
+    #[ignore = "sprint 16: bindings run native lexers"]
     fn tokenize_native_returns_tokens() {
         let tokens = tokenize_native("json", "{}\n").unwrap();
         assert!(!tokens.is_empty());

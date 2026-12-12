@@ -16,7 +16,7 @@
 
 #![forbid(unsafe_code)]
 // Scaffolding: stub signatures name parameters and fields they do not use yet.
-// Remove these allows as the runtime is implemented (session 5).
+// Remove these allows as the runtime is implemented (sprints 9-10).
 #![allow(unused_variables, dead_code)]
 
 pub mod actions;

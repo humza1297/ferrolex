@@ -16,7 +16,7 @@ Every generated input is fed to both Pygments and ferrolex by the diff harness.
 A single mismatch demotes the lexer to fallback. Runs are reproducible from
 ``--seed``.
 
-Implemented in session 1 (basic) and session 6 (full campaign). Currently a
+Implemented in sprint 2 (basic) and sprints 13-14 (full campaign). Currently a
 stub: ``--help`` works, running raises NotImplementedError.
 """
 
@@ -60,7 +60,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    raise NotImplementedError("fuzz.py is implemented in sessions 1 and 6")
+    raise NotImplementedError("fuzz.py is implemented in sprints 2 and 13-14")
 
 
 if __name__ == "__main__":

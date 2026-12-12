@@ -1,7 +1,7 @@
 //! Lowers a parsed [`Ast`](crate::syntax::Ast) into a [`Program`] for the
 //! backtracking VM.
 //!
-//! The instruction set below is provisional; session 3 settles it. Whatever it
+//! The instruction set below is provisional; sprint 6 settles it. Whatever it
 //! becomes, it must preserve `_sre` semantics exactly: alternation order,
 //! greedy/lazy/possessive repeats, Python's rules for resetting captures inside
 //! repeated groups, and its handling of repeats whose body can match empty.
@@ -100,7 +100,7 @@ pub struct Program {
 
 /// Compile a parsed pattern.
 pub fn compile(parsed: &Parsed) -> Result<Program, Error> {
-    todo!("session 3")
+    todo!("sprint 6")
 }
 
 #[cfg(test)]
@@ -110,7 +110,7 @@ mod tests {
     use crate::Flags;
 
     #[test]
-    #[ignore = "session 3: regex engine I implements the compiler"]
+    #[ignore = "sprint 6: regex compiler"]
     fn compiles_groups() {
         let parsed = parse("(a)(b)?", Flags::empty()).unwrap();
         let program = compile(&parsed).unwrap();

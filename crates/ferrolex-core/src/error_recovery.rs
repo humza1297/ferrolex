@@ -24,7 +24,7 @@ pub enum Recovery {
 
 /// Decide what to do when nothing matched at byte offset `pos`.
 pub fn recover(text: &str, pos: usize) -> Recovery {
-    todo!("session 5")
+    todo!("sprint 9")
 }
 
 #[cfg(test)]
@@ -32,13 +32,13 @@ mod tests {
     use super::*;
 
     #[test]
-    #[ignore = "session 5: lexer runtime implements error recovery"]
+    #[ignore = "sprint 9: error recovery"]
     fn end_of_text_stops() {
         assert_eq!(recover("abc", 3), Recovery::End);
     }
 
     #[test]
-    #[ignore = "session 5: lexer runtime implements error recovery"]
+    #[ignore = "sprint 9: error recovery"]
     fn error_token_is_one_code_point() {
         match recover("\u{e9}x", 0) {
             Recovery::ErrorChar(token) => assert_eq!(token.value, "\u{e9}"),

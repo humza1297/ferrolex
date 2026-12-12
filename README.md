@@ -4,7 +4,7 @@ A Rust engine that runs Pygments' existing lexer definitions and produces token 
 
 > **Status: early scaffolding. Nothing is implemented yet.**
 >
-> This repository contains the project layout, documentation, build configuration and stubs. The regex engine, lexer runtime, HTML formatter and Python bindings are signatures with `todo!()` bodies. Today, `import ferrolex` works only because every call is handed straight to Pygments. There are no speedups and no native lexers yet. See [docs/sessions.md](docs/sessions.md) for the plan.
+> This repository contains the project layout, documentation, build configuration and stubs. The regex engine, lexer runtime, HTML formatter and Python bindings are signatures with `todo!()` bodies. Today, `import ferrolex` works only because every call is handed straight to Pygments. There are no speedups and no native lexers yet. See [docs/sprints.md](docs/sprints.md) for the plan: 20 sprints, each with a checkable milestone.
 
 ## Why
 
@@ -53,7 +53,7 @@ Currently `ferrolex.native_lexers()` returns `[]` and both calls go to Pygments.
 | `tools/` | Lexer extraction, fixture recording, fuzzing |
 | `harness/` | Token diffing and benchmarking |
 | `corpus/`, `fixtures/`, `ir/` | Test inputs, recorded reference outputs, extracted lexer IR |
-| `docs/` | Design, success criteria, session plan, offline builds |
+| `docs/` | Design, success criteria, sprint plan, offline builds |
 
 ## Development
 
@@ -66,7 +66,7 @@ pip install pytest pygments maturin
 
 cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace          # placeholder tests pass; real tests are #[ignore]d until their session
+cargo test --workspace          # placeholder tests pass; real tests are #[ignore]d until their sprint
 pytest                          # smoke tests for the Python layer
 maturin develop                 # build the (stub) extension into the venv
 ```

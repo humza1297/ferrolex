@@ -59,7 +59,7 @@ impl Flags {
     /// Reject combinations Python rejects for `str` patterns
     /// (`LOCALE` at all, `ASCII` together with `UNICODE`).
     pub fn validate_for_str(self) -> Result<(), crate::Error> {
-        todo!("session 3")
+        todo!("sprint 5")
     }
 }
 
@@ -94,7 +94,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "session 3: regex engine I implements flag validation"]
+    #[ignore = "sprint 5: regex parser and flag validation"]
     fn locale_is_rejected_for_str_patterns() {
         assert!(Flags::LOCALE.validate_for_str().is_err());
         let conflicting = Flags::ASCII | Flags::UNICODE;

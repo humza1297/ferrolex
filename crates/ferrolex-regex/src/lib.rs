@@ -172,7 +172,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "session 3: regex engine I implements parse/compile/exec"]
+    #[ignore = "sprint 6: regex compiler and VM"]
     fn literal_match_at_position() {
         let re = Regex::new("abc", Flags::empty()).unwrap();
         let m = re.match_at("xabc", 1).unwrap().unwrap();
@@ -180,7 +180,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "session 3: regex engine I implements parse/compile/exec"]
+    #[ignore = "sprint 6: regex compiler and VM"]
     fn caret_does_not_match_at_nonzero_pos_without_multiline() {
         // Python: re.compile("^a").match("ba", 1) is None.
         let re = Regex::new("^a", Flags::empty()).unwrap();

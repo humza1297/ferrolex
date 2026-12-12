@@ -15,7 +15,8 @@ Exit status: 0 if every compared stream is identical, 1 if any differ, 2 on
 usage or environment errors (e.g. fixture recorded with a different Pygments
 version). Any divergence means the lexer must be fallback.
 
-Implemented in session 1. Currently a stub: ``--help`` works, running raises
+Implemented in sprint 1 (``--engine pygments``); ``--engine ferrolex`` is
+added in sprint 9. Currently a stub: ``--help`` works, running raises
 NotImplementedError.
 """
 
@@ -51,7 +52,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    raise NotImplementedError("diff_tokens.py is implemented in session 1")
+    raise NotImplementedError("diff_tokens.py is implemented in sprint 1")
 
 
 if __name__ == "__main__":

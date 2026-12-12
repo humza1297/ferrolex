@@ -212,7 +212,7 @@ pub enum PerlClass {
 /// [`crate::ErrorKind::Unsupported`] for valid constructs this engine does not
 /// (yet) reproduce exactly.
 pub fn parse(pattern: &str, flags: Flags) -> Result<Parsed, Error> {
-    todo!("session 3")
+    todo!("sprint 5")
 }
 
 #[cfg(test)]
@@ -220,7 +220,7 @@ mod tests {
     use super::*;
 
     #[test]
-    #[ignore = "session 3: regex engine I implements the parser"]
+    #[ignore = "sprint 5: regex parser"]
     fn parses_alternation_and_groups() {
         let parsed = parse("(a)|(?P<x>b)", Flags::empty()).unwrap();
         assert_eq!(parsed.group_count, 2);
@@ -228,7 +228,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "session 3: regex engine I implements the parser"]
+    #[ignore = "sprint 5: regex parser"]
     fn brace_without_valid_repeat_is_literal() {
         // Python: re.fullmatch("a{,x}", "a{,x}") matches.
         assert!(parse("a{,x}", Flags::empty()).is_ok());

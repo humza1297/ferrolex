@@ -123,12 +123,12 @@ impl std::error::Error for RuntimeError {}
 impl CompiledLexer {
     /// Compile an IR lexer. Refuses anything not marked `native`.
     pub fn from_ir(ir: &LexerIr) -> Result<CompiledLexer, CompileError> {
-        todo!("session 5")
+        todo!("sprint 9")
     }
 
     /// Look up a state by name.
     pub fn state_id(&self, name: &str) -> Option<StateId> {
-        todo!("session 5")
+        todo!("sprint 9")
     }
 
     /// `lexer.get_tokens_unprocessed(text, stack)`: `(byte offset, token)` pairs.
@@ -138,7 +138,7 @@ impl CompiledLexer {
         stack: Option<&[String]>,
         resolver: &dyn LexerResolver,
     ) -> Result<Vec<(usize, Token)>, RuntimeError> {
-        todo!("session 5")
+        todo!("sprint 9")
     }
 
     /// `list(lexer.get_tokens(text))`: preprocessing, then tokens without offsets.
@@ -148,13 +148,13 @@ impl CompiledLexer {
         options: &LexerOptions,
         resolver: &dyn LexerResolver,
     ) -> Result<Vec<Token>, RuntimeError> {
-        todo!("session 5")
+        todo!("sprint 9")
     }
 }
 
 /// The input preprocessing of `Lexer.get_tokens` for `str` input.
 pub fn preprocess(text: &str, options: &LexerOptions) -> String {
-    todo!("session 5")
+    todo!("sprint 9")
 }
 
 #[cfg(test)]
@@ -171,14 +171,14 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "session 5: lexer runtime implements preprocessing"]
+    #[ignore = "sprint 9: input preprocessing"]
     fn preprocess_normalises_newlines_and_appends_one() {
         let out = preprocess("\n\na\r\nb\rc", &LexerOptions::default());
         assert_eq!(out, "a\nb\nc\n");
     }
 
     #[test]
-    #[ignore = "session 5: lexer runtime compiles and runs IR"]
+    #[ignore = "sprint 9: compile and run IR"]
     fn example_ir_compiles() {
         let json = include_str!("../../../ir/example.json");
         let ir = LexerIr::from_json(json).unwrap();
