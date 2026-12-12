@@ -1,4 +1,10 @@
+# Use the installed stable toolchain. Components are deliberately NOT listed:
+# on a machine without internet, rustup would try (and fail) to download any
+# listed component that is missing, breaking every cargo command.
+# rustfmt and clippy are checked by scripts/setup_offline.sh instead.
+#
+# If rustup reports that "stable" is not installed (offline machine with a
+# differently named toolchain), run `rustup toolchain list` and export
+# RUSTUP_TOOLCHAIN=<that name>, or see docs/offline.md.
 [toolchain]
 channel = "stable"
-components = ["rustfmt", "clippy"]
-profile = "minimal"

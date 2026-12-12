@@ -1,6 +1,16 @@
 # Source and docs: normalise to LF in the repository and working tree.
 * text=auto eol=lf
 
+# Shell scripts must keep LF even on Windows checkouts.
+*.sh text eol=lf
+
+# Packed dependencies must stay byte-for-byte identical to what was
+# downloaded: cargo checks vendored files against .cargo-checksum.json, and
+# wheel/tarball hashes are recorded. Never convert line endings here.
+vendor/** -text -diff
+wheelhouse/** -text -diff
+third_party/** -text
+
 # Corpus inputs must stay byte-for-byte identical (line endings are part of
 # what is being tested), so git must never convert them.
 corpus/** -text
@@ -9,3 +19,4 @@ corpus/** -text
 corpus/README.md text eol=lf
 corpus/*/README.md text eol=lf
 corpus/*/SOURCES.md text eol=lf
+third_party/README.md text eol=lf

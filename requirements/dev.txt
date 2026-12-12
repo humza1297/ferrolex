@@ -1,0 +1,16 @@
+# Development and test environment. Every version is pinned; the wheels are
+# in wheelhouse/ (Linux x86_64, CPython 3.12) so this installs offline:
+#
+#   pip install --no-index --find-links wheelhouse -r requirements/dev.txt
+#
+# pygments is the REFERENCE version: all fixtures and every equivalence claim
+# are tied to it. Change it only deliberately, then regenerate fixtures and
+# replace third_party/pygments-*.tar.gz to match.
+pygments==2.21.0
+pytest==9.2.0
+maturin==1.16.0
+
+# pytest dependencies
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0

@@ -1,8 +1,14 @@
 //! # ferrolex-py
 //!
-//! PyO3 bindings, built by maturin as the extension module `ferrolex._native`.
-//! The public Python API lives in `python/ferrolex/__init__.py`; this module
+//! Bindings for the extension module `ferrolex._native`, built by maturin.
+//! The public Python API lives in `python/ferrolex/__init__.py`; this crate
 //! only exposes the native pieces it needs.
+//!
+//! The crate has two layers:
+//!
+//! - plain Rust functions (this file), tested by `cargo test` without Python;
+//! - the PyO3 module ([`python`], only with the `python` feature), a thin
+//!   wrapper that converts types and errors.
 //!
 //! Contract with the Python side: a function here either returns output that
 //! is identical to Pygments, or raises. `NotImplementedError` (and, later, a
@@ -13,10 +19,11 @@
 // Scaffolding: stub signatures name parameters they do not use yet.
 #![allow(unused_variables)]
 
+#[cfg(feature = "python")]
+pub mod python;
+
 use ferrolex_core::Token;
 use ferrolex_html::{HtmlFormatter, HtmlOptions};
-use pyo3::exceptions::PyNotImplementedError;
-use pyo3::prelude::*;
 
 /// Aliases of lexers that run natively. Empty until lexers are proven equivalent.
 pub fn native_lexer_names() -> Vec<String> {
@@ -33,45 +40,6 @@ pub fn highlight_html_native(lexer: &str, text: &str) -> Result<String, String> 
     let formatter = HtmlFormatter::new(HtmlOptions::default());
     let tokens = tokenize_native(lexer, text)?;
     Ok(formatter.format(&tokens))
-}
-
-fn not_implemented(what: &str, sprint: u32) -> PyErr {
-    let message = format!("{what} is not implemented yet (sprint {sprint})");
-    PyNotImplementedError::new_err(message)
-}
-
-/// Version of the native extension.
-#[pyfunction]
-fn version() -> &'static str {
-    env!("CARGO_PKG_VERSION")
-}
-
-/// Aliases of lexers ferrolex runs natively. Every other lexer falls back to Pygments.
-#[pyfunction]
-fn native_lexers() -> Vec<String> {
-    native_lexer_names()
-}
-
-/// Tokenize `text` with a native lexer, returning `[(ttype, value), ...]`.
-#[pyfunction]
-fn tokenize(lexer: &str, text: &str) -> PyResult<Vec<(String, String)>> {
-    Err(not_implemented("tokenize", 16))
-}
-
-/// Tokenize and format as HTML with default `HtmlFormatter` options.
-#[pyfunction]
-fn highlight_html(lexer: &str, text: &str) -> PyResult<String> {
-    Err(not_implemented("highlight_html", 16))
-}
-
-/// The `ferrolex._native` extension module.
-#[pymodule]
-fn _native(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    m.add_function(wrap_pyfunction!(version, m)?)?;
-    m.add_function(wrap_pyfunction!(native_lexers, m)?)?;
-    m.add_function(wrap_pyfunction!(tokenize, m)?)?;
-    m.add_function(wrap_pyfunction!(highlight_html, m)?)?;
-    Ok(())
 }
 
 #[cfg(test)]

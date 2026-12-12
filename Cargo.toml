@@ -12,6 +12,8 @@ version = "0.0.0"
 edition = "2021"
 license = "MIT"
 publish = false
+# Oldest Rust that can build this workspace (Cargo.lock format v4 needs cargo 1.78).
+rust-version = "1.78"
 
 # Dependency policy (see CONTRIBUTING.md):
 # - serde / serde_json: IR (de)serialization only.

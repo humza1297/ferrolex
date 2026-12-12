@@ -16,8 +16,8 @@ Every input here is fed to both Pygments and ferrolex. Pygments' output on it (r
 Only these, so the corpus is legally clean and builds stay offline:
 
 1. **Our own files**, written for this project (MIT, like the rest of the repository).
-2. **The Python standard library** (`Lib/` of the reference CPython). Licensed under the PSF License Agreement, which permits copying and redistribution provided the PSF copyright notice is retained. Keep each file's header intact and record the CPython version it came from.
-3. **Pygments' example files**, from the Pygments source tree at the same version as the reference Pygments. Pygments is BSD-2-Clause, but some example files are third-party code with their own licenses. Check each file before adding it and skip anything whose license is unclear or incompatible.
+2. **The Python standard library** of the reference interpreter (on the development machine: the installed Python 3.12, e.g. `python3.12 -c "import sysconfig; print(sysconfig.get_paths()['stdlib'])"`). Licensed under the PSF License Agreement, which permits copying and redistribution provided the PSF copyright notice is retained. Keep each file's header intact and record the exact Python version it came from.
+3. **Pygments' example files**, from `tests/examplefiles/` in `third_party/pygments-2.21.0.tar.gz` (the reference Pygments, packed for offline use; see [third_party/README.md](../third_party/README.md)). Pygments is BSD-2-Clause, but some example files are third-party code with their own licenses. Check each file before adding it and skip anything whose license is unclear or incompatible.
 
 Not allowed: files scraped from the web, other projects' repositories, or anything of unknown provenance.
 

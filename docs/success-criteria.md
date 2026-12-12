@@ -2,7 +2,7 @@
 
 > None of these are met yet. This file defines what "done" means; it is not a status report.
 
-All criteria are measured against one pinned Pygments version and one pinned Python version, recorded alongside the results.
+All criteria are measured against one pinned Pygments version and one pinned Python version, recorded alongside the results. The reference versions are **Pygments 2.21.0** and **Python 3.12** (the development machine's interpreter).
 
 ## Equivalence
 

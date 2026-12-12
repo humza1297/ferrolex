@@ -9,6 +9,8 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
+  # Cargo builds only from vendor/ (.cargo/config.toml); make any network use an error.
+  CARGO_NET_OFFLINE: "true"
 
 jobs:
   rust:
@@ -17,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # ferrolex-py's unit tests link against libpython.
+      # Needed for the PyO3 layer's tests (feature "python"), which link against libpython.
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -29,13 +31,54 @@ jobs:
       - name: cargo fmt --check
         run: cargo fmt --all --check
 
-      - name: cargo clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: cargo clippy (all features)
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
 
       - name: cargo test
         run: cargo test --workspace
+
+      - name: cargo test (PyO3 layer)
+        run: cargo test -p ferrolex-py --features python
         env:
           LD_LIBRARY_PATH: ${{ env.pythonLocation }}/lib
+
+  msrv:
+    name: Rust 1.78 (minimum supported)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: dtolnay/rust-toolchain@1.78
+
+      - name: cargo check on 1.78
+        run: cargo +1.78 check --workspace --all-targets --all-features
+
+  offline-setup:
+    name: Offline setup script (as on the dev machine)
+    runs-on: ubuntu-latest
+    env:
+      # Forbid the pip-mirror fallback so this job proves wheelhouse/ is complete.
+      PIP_NO_INDEX: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: scripts/setup_offline.sh --integration
+        run: PYTHON=python scripts/setup_offline.sh --integration
+
+      - name: scripts/check.sh
+        run: scripts/check.sh
 
   python:
     name: Python ${{ matrix.python-version }} (pytest)
@@ -51,8 +94,8 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install test dependencies
-        run: python -m pip install pytest pygments
+      - name: Install test dependencies from wheelhouse/ (no index)
+        run: python -m pip install --no-index --find-links wheelhouse -r requirements/dev.txt
 
       # Tests the pure-Python layer from the checkout (pyproject sets pythonpath);
       # building the extension with maturin is added in sprint 16.

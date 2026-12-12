@@ -54,26 +54,30 @@ Currently `ferrolex.native_lexers()` returns `[]` and both calls go to Pygments.
 | `harness/` | Token diffing and benchmarking |
 | `corpus/`, `fixtures/`, `ir/` | Test inputs, recorded reference outputs, extracted lexer IR |
 | `docs/` | Design, success criteria, sprint plan, offline builds |
+| `vendor/`, `wheelhouse/`, `third_party/` | Packed dependencies and reference sources, so everything works with no internet |
+| `scripts/` | `setup_offline.sh` (one-time machine setup) and `check.sh` (per-sprint checklist) |
 
 ## Development
 
-Requirements: a stable Rust toolchain (pinned via `rust-toolchain.toml`), Python >= 3.11.
+Development works **fully offline**: Rust crates are vendored in `vendor/`, Python wheels are in `wheelhouse/`, and the reference Pygments and CPython sources are in `third_party/`. See [docs/offline.md](docs/offline.md).
+
+Requirements: Linux, Rust 1.78 or newer, Python 3.12 (the reference interpreter; 3.11+ works).
 
 ```sh
-python -m venv .venv
-# activate it, then:
-pip install pytest pygments maturin
+scripts/setup_offline.sh        # creates .venv, installs from wheelhouse/, builds and tests; prints PASS/WARN/FAIL
+source .venv/bin/activate
 
-cargo fmt --all --check
-cargo clippy --workspace --all-targets -- -D warnings
+scripts/check.sh                # fmt, clippy, cargo test, pytest in one go
 cargo test --workspace          # placeholder tests pass; real tests are #[ignore]d until their sprint
 pytest                          # smoke tests for the Python layer
 maturin develop                 # build the (stub) extension into the venv
 ```
 
-`cargo test` also builds the PyO3 crate's tests, which link against libpython, so a Python with its shared library must be on `PATH`.
+The PyO3 layer is behind the `python` cargo feature (maturin turns it on), so `cargo test` never needs libpython.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for rules on dependencies and correctness claims.
+Reference versions: **Pygments 2.21.0** and **Python 3.12**. All fixtures and equivalence claims are tied to them.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for rules on dependencies and correctness claims, and [CLAUDE.md](CLAUDE.md) for the rules given to Claude Code.
 
 ## License
 

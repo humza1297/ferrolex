@@ -1,13 +1,9 @@
+# NOTE: vendor/, wheelhouse/, third_party/ and .cargo/config.toml are
+# committed on purpose: the development machine has no internet.
+
 # --- Rust ---
 /target/
 **/*.rs.bk
-# Cargo.lock is intentionally NOT ignored (workspace ships a cdylib; keep builds reproducible).
-
-# --- Offline vendoring (local build choice, see docs/offline.md) ---
-/vendor/
-/vendor-config.toml
-/.cargo/config.toml
-/wheelhouse/
 
 # --- Python ---
 __pycache__/
@@ -17,22 +13,16 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .coverage
-htmlcov/
-build/
-dist/
+/htmlcov/
+/build/
+/dist/
 
 # --- maturin / compiled extension ---
-*.so
-*.pyd
-*.dylib
-*.dll
-python/ferrolex/_native*
+/python/ferrolex/_native*
 
 # --- Virtual environments ---
-.venv/
-venv/
-env/
-.env/
+/.venv/
+/venv/
 
 # --- Generated data ---
 /fixtures/*
@@ -47,3 +37,9 @@ env/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Never ignore anything inside the packed dependencies: cargo verifies every
+# vendored file against .cargo-checksum.json.
+!/vendor/**
+!/wheelhouse/**
+!/third_party/**

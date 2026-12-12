@@ -5,16 +5,23 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish.workspace = true
+rust-version.workspace = true
 
 [lib]
 # Must match the last component of `module-name` in pyproject.toml.
 name = "_native"
 crate-type = ["cdylib", "rlib"]
 
+[features]
+default = []
+# Builds the Python extension module. maturin enables this together with
+# `pyo3/extension-module` (see pyproject.toml). It is off by default so that
+# `cargo test --workspace` never needs to link against libpython, which may be
+# missing on the development machine.
+python = ["dep:pyo3"]
+
 # This is the ONLY crate allowed to depend on pyo3.
-# `pyo3/extension-module` is enabled by maturin (see pyproject.toml), not here,
-# so that `cargo test` can link the unit tests against libpython.
 [dependencies]
-pyo3 = { workspace = true }
+pyo3 = { workspace = true, optional = true }
 ferrolex-core = { workspace = true }
 ferrolex-html = { workspace = true }

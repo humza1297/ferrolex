@@ -13,15 +13,15 @@ Each sprint below lists:
 
 ## Every sprint, before calling it done
 
-These apply to all 20 sprints in addition to the sprint's own checks:
+These apply to all 20 sprints in addition to the sprint's own checks. The first five are automated: run `scripts/check.sh N` (with `N` = the sprint number) and every line must say `PASS` (or `SKIP` if rustfmt/clippy are not installed on the machine).
 
-- [ ] `cargo fmt --all --check` prints nothing and exits successfully.
-- [ ] `cargo clippy --workspace --all-targets -- -D warnings` finishes with no warnings or errors.
+- [ ] `cargo fmt --all --check` passes.
+- [ ] `cargo clippy --workspace --all-targets --all-features -- -D warnings` passes.
 - [ ] `cargo test --workspace` shows `0 failed` for every crate.
 - [ ] `pytest` shows all tests passed.
-- [ ] Every test labelled with this sprint's number has had its `#[ignore]` removed and now passes. Check with: `grep -rn '"sprint N:' crates/`, which should print nothing (replace `N` with the sprint number; the leading quote keeps `sprint 1:` from matching `sprint 10:`).
+- [ ] No test is still `#[ignore]`d for this sprint ("no tests still ignored for sprint N").
 - [ ] The README "Status" section says what works now and nothing more.
-- [ ] The work is committed and pushed, and the GitHub Actions run for that commit is green.
+- [ ] The work is committed in git on the machine. The next time the repository is moved to a connected machine and pushed, the GitHub Actions run must be green; a red run reopens the sprint.
 
 ## Overview
 
@@ -57,12 +57,13 @@ These apply to all 20 sprints in addition to the sprint's own checks:
 **Goal:** Pygments' own output is recorded as fixtures, and a tool can detect any difference from it.
 
 **You will have:**
-- The project building and testing on your working machine (offline setup from [offline.md](offline.md) done).
+- The project building and testing on the offline machine ([offline.md](offline.md)).
 - `tools/make_fixtures.py` implemented.
 - `harness/diff_tokens.py` implemented. Until ferrolex can lex, it compares *live Pygments* against the fixtures (`--engine pygments`).
 - A starter corpus: at least 3 files for each of the 20 languages.
 
 **Success check:**
+- [ ] `scripts/setup_offline.sh` ends with `0 failed`, and every WARN it prints is one of the known ones listed in [offline.md](offline.md).
 - [ ] `python tools/make_fixtures.py` creates fixture files in `fixtures/`, at least one per corpus file per language.
 - [ ] Open any fixture. It names the Pygments version, the Python version and the lexer, and it lists tokens as `["Token.Keyword", "def"]` pairs you can read.
 - [ ] `python harness/diff_tokens.py --engine pygments` prints a summary with 0 differences and exits with code 0.
@@ -76,7 +77,7 @@ These apply to all 20 sprints in addition to the sprint's own checks:
 **Goal:** all the reference material the later sprints test against exists.
 
 **You will have:**
-- A full corpus with provenance recorded in `SOURCES.md` files ([corpus/README.md](../corpus/README.md)).
+- A full corpus with provenance recorded in `SOURCES.md` files ([corpus/README.md](../corpus/README.md)). On the offline machine the sources are: Pygments' example files from `third_party/pygments-2.21.0.tar.gz`, the installed Python 3.12 standard library, and hand-written files.
 - `tools/fuzz.py` generating inputs reproducibly.
 - A new `tools/regex_cases.py` that records Python `re` results for regex test cases into `fixtures/regex/`.
 - Pygments-only baseline timings from `harness/bench.py`.
@@ -265,6 +266,8 @@ These lexers override `get_tokens_unprocessed` or build their tables at runtime,
 
 **Goal:** every one of the 20 lexers has been run against 100,000 fuzzed inputs and compared with Pygments.
 
+This is 2 million comparisons. Run it under `tmux` using all 4 cores, and expect it to take hours; start it early in the sprint and triage while it runs.
+
 **Success check:**
 - [ ] `tools/fuzz.py` prints a table: language, inputs run, mismatches. Every one of the 20 languages shows at least 100,000 inputs run.
 - [ ] Every mismatch has an entry in `docs/triage.md` with a minimal input that reproduces it, saved under `corpus/handwritten/`.
@@ -349,6 +352,7 @@ These lexers override `get_tokens_unprocessed` or build their tables at runtime,
 - `examples/sphinx/`: a small Sphinx project with code blocks in all 20 languages.
 - `examples/markdown/`: the same for Python-Markdown with `codehilite`.
 - A short guide in the README for enabling ferrolex in each.
+- Sphinx and Markdown installed offline with `scripts/setup_offline.sh --integration` (wheels are in `wheelhouse/`).
 
 **Success check:**
 - [ ] Build each example twice, once with plain Pygments and once with ferrolex enabled. Comparing the two output folders (`diff -r`, or a folder-compare tool) shows no differences.
@@ -361,7 +365,7 @@ These lexers override `get_tokens_unprocessed` or build their tables at runtime,
 **Goal:** a wheel is built offline and works on a clean environment. Nothing is published.
 
 **Success check:**
-- [ ] With the network disconnected, `maturin build --release` produces a wheel in `target/wheels/`.
+- [ ] On the offline machine, `maturin build --release` produces a wheel in `target/wheels/`. (If maturin's manylinux check objects to the machine's system libraries, `--compatibility linux` is acceptable for a local wheel; record which was used.)
 - [ ] In a brand-new virtual environment (also offline), installing that wheel and running `pytest` passes.
 - [ ] Every box in [success-criteria.md](success-criteria.md) is either ticked with a link to the evidence, or marked "not met" with the measured value.
 - [ ] The README status section matches `docs/coverage.md` and `docs/benchmarks.md`.

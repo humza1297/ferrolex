@@ -1,0 +1,14 @@
+# Build only from the crates committed in vendor/. No network, no registry,
+# no package mirror. See docs/offline.md.
+#
+# Adding or upgrading a dependency needs a machine with internet:
+#   1. edit Cargo.toml, 2. `cargo vendor --versioned-dirs vendor`,
+#   3. commit Cargo.lock and vendor/ together.
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"
+
+[net]
+offline = true

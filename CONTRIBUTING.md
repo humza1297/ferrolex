@@ -16,20 +16,21 @@ Rust (enforced in review):
 - `serde` and `serde_json`: IR only.
 - `pyo3`: **only** in `crates/ferrolex-py`.
 - **No third-party regex engines**: no `regex`, `regex-automata`, `fancy-regex`, `onig`, `pcre2` or similar, in any crate, including dev-dependencies. The regex engine is built from scratch to reproduce Python `re` exactly.
-- Anything else needs a discussion first. Every new dependency must vendor cleanly ([docs/offline.md](docs/offline.md)).
+- Anything else needs a discussion first. Development is offline, so any change to dependencies has to be made on a connected machine, re-vendored and committed together with `Cargo.lock` ([docs/offline.md](docs/offline.md)).
 
-Python: runtime `pygments`; development `pytest`, `pygments`, `maturin`.
+Python: runtime `pygments`; development `pytest`, `pygments`, `maturin` (pinned in `requirements/dev.txt`, wheels in `wheelhouse/`); sprint 19 adds `sphinx` and `markdown` (`requirements/integration.txt`).
 
 ## Workflow
 
 ```sh
 cargo fmt --all
-cargo clippy --workspace --all-targets -- -D warnings
+cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace
 pytest
+scripts/check.sh <sprint>    # all of the above, plus the sprint's ignored-test check
 ```
 
-All four run in CI and must pass.
+All of these run in CI and must pass.
 
 - Unit tests for unimplemented behaviour are written up front and marked `#[ignore = "sprint N: ..."]`. Remove the `#[ignore]` when you implement that behaviour.
 - Crates use `#![forbid(unsafe_code)]` except `ferrolex-py` (PyO3 needs unsafe internally). Introducing `unsafe` elsewhere needs a design discussion and a benchmark that justifies it.

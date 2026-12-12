@@ -27,7 +27,7 @@ dev = ["pytest", "pygments", "maturin>=1.5,<2"]
 manifest-path = "crates/ferrolex-py/Cargo.toml"
 python-source = "python"
 module-name = "ferrolex._native"
-features = ["pyo3/extension-module"]
+features = ["python", "pyo3/extension-module"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
